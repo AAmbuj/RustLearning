@@ -1,10 +1,26 @@
 # BUILD.bazel
-load("@rules_rust//rust:defs.bzl", "rust_binary")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
 
 # Original hello world
 rust_binary(
     name = "hello_world",
     srcs = ["src/hello_world.rs"],
+    edition = "2024",
+)
+
+# ============================================================================
+# C/C++ to Rust Systems Mastery Curriculum
+# ============================================================================
+rust_binary(
+    name = "chapter1_primitives",
+    srcs = ["src/chapter1_primitives.rs"],
+    edition = "2024",
+)
+
+rust_test(
+    name = "chapter1_primitives_test",
+    size = "small",
+    crate = ":chapter1_primitives",
     edition = "2024",
 )
 
